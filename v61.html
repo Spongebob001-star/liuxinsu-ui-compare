@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>榴信溯 · V60 黑白极简 vs V61 苍翠与榴红画廊版 · 整体页面对比</title>
+<style>
+  :root {
+    --bg: #F6F6F4;
+    --surface: #FFFFFF;
+    --sub-bg: #F7F7F5;
+    --ink: #111111;
+    --ink-2: #525252;
+    --muted: #8E8E93;
+    --line: #ECECE8;
+    --line-2: #DFDFD9;
+    --obs: #161618;
+    --emerald: #135D43;
+    --emerald-d: #0B3E2D;
+    --emerald-soft: #EAF6F0;
+    --crimson: #C83E37;
+    --crimson-d: #99241F;
+    --crimson-soft: #FDF1F0;
+    --amber: #B45309;
+    --amber-soft: #FEF6EA;
+    --indigo: #255C8A;
+    --indigo-soft: #EEF4FB;
+    --plum: #6D4C9E;
+    --plum-soft: #F4F1FA;
+    --shadow-sm: 0 1px 2px rgba(17,17,17,.03), 0 8px 24px -12px rgba(17,17,17,.07);
+    --shadow-md: 0 4px 14px rgba(17,17,17,.05), 0 22px 44px -20px rgba(17,17,17,.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 顶部吸顶导航 */
+  .nav {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(246, 246, 244, 0.88);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in {
+    max-width: 1380px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+  .nav-seal {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(145deg, #C83E37, #99241F);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 6px 14px -6px rgba(200,62,55,.55);
+  }
+  .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-left: 8px; }
+  .pill {
+    border: 1px solid transparent; background: transparent; color: var(--ink-2);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: all .15s;
+  }
+  .pill:hover { background: #EAEAE5; color: var(--ink); }
+  .pill.on { background: var(--emerald); color: #fff; font-weight: 600; }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .mode-switch { display: inline-flex; background: #EAEAE5; padding: 3px; border-radius: 999px; }
+  .mode-btn {
+    border: none; background: transparent; color: var(--ink-2);
+    padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all .15s;
+  }
+  .mode-btn.on { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .print-btn {
+    border: 1px solid var(--line-2); background: #fff; color: var(--ink);
+    padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: all .15s;
+  }
+  .print-btn:hover { border-color: var(--emerald); background: var(--emerald); color: #fff; }
+
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 26px 24px 80px; }
+
+  /* 顶部建筑苍翠 × 榴红微光横幅 */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 90% 12%, rgba(74,222,128,.22), transparent 50%),
+      radial-gradient(circle at 10% 92%, rgba(200,62,55,.28), transparent 48%),
+      linear-gradient(145deg, #145D44 0%, #0C2E24 55%, #141517 100%);
+    color: #fff;
+    border-radius: 26px; padding: 42px 46px 36px;
+    margin-bottom: 24px;
+    box-shadow: 0 24px 56px -24px rgba(11, 62, 45, .42);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 85% 80% at 75% 30%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 75% 30%, #000 30%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-in { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16);
+    font-size: 12px; color: rgba(255,255,255,.9); margin-bottom: 16px;
+  }
+  .hero-badge i { width: 7px; height: 7px; border-radius: 50%; background: #6EE7B7; box-shadow: 0 0 8px rgba(110,231,183,.85); display: inline-block; }
+  .hero h1 { font-size: 32px; font-weight: 700; letter-spacing: .2px; line-height: 1.28; }
+  .hero p { margin-top: 10px; font-size: 14.5px; color: rgba(255,255,255,.74); max-width: 780px; line-height: 1.7; }
+  .hero-kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12);
+  }
+  .hk {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.11);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .hk b { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; color: #fff; }
+  .hk span { display: block; font-size: 12px; color: rgba(255,255,255,.65); margin-top: 5px; }
+
+  /* 节标题 */
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin: 34px 0 16px; flex-wrap: wrap;
+  }
+  .sec-head h2 { font-size: 21px; font-weight: 700; letter-spacing: -.2px; }
+  .sec-head span { font-size: 13px; color: var(--muted); }
+
+  /* 配色体系对照卡 */
+  .palette-strip {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px;
+  }
+  .swatch-card {
+    background: var(--surface); border: 1px solid rgba(17,17,17,.05);
+    border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm);
+  }
+  .swatch-box {
+    height: 62px; border-radius: 12px; margin-bottom: 10px; position: relative;
+    display: flex; align-items: flex-end; padding: 8px 10px;
+    font-size: 11px; font-family: ui-monospace, Menlo, monospace; font-weight: 600;
+  }
+  .swatch-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .swatch-desc { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  /* 对比卡片容器 */
+  .case {
+    background: var(--surface); border: 1px solid rgba(17,17,17,.05);
+    border-radius: 24px; padding: 26px 28px 30px; margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .case-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+  }
+  .case-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+  .case-sub { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  .case-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ctag {
+    font-size: 11.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+    background: var(--emerald-soft); color: var(--emerald);
+  }
+  .ctag.rose { background: var(--crimson-soft); color: var(--crimson); }
+
+  .compare-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;
+  }
+  body.only-v61 .col-old { display: none; }
+  body.only-v61 .compare-grid { grid-template-columns: minmax(0, 440px); justify-content: center; }
+  body.only-v61 .compare-grid.desktop { grid-template-columns: 1fr; }
+
+  .side-col { display: flex; flex-direction: column; align-items: center; }
+  .side-label {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .side-label.v60 { background: #EFEFEB; color: #525252; }
+  .side-label.v61 { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(19,93,67,.14); }
+  .side-label i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .side-label.v60 i { background: #8E8E93; }
+  .side-label.v61 i { background: var(--emerald); }
+
+  /* 真实比例手机框 */
+  .phone {
+    width: 344px; max-width: 100%;
+    background: #F5F5F3; border-radius: 38px;
+    border: 9px solid #1C1C1E;
+    box-shadow: 0 22px 48px -18px rgba(17,17,17,.26), 0 0 0 1px rgba(0,0,0,.08);
+    overflow: hidden; position: relative;
+  }
+  .phone.v61-canvas { background: #F6F6F4; }
+  .p-status {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 20px 6px; font-size: 11px; font-weight: 600; color: #111;
+  }
+  .p-nav {
+    display: flex; align-items: center; justify-content: center; position: relative;
+    padding: 4px 16px 10px; font-size: 14px; font-weight: 700; color: #111;
+  }
+  .p-capsule {
+    position: absolute; right: 12px; top: 2px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.78); border: 1px solid rgba(0,0,0,.08);
+    font-size: 10px; color: #111;
+  }
+  .p-body { padding: 6px 14px 18px; min-height: 540px; }
+
+  /* 手机内部组件 — 精确还原小程序 WXSS */
+  .m-hdr { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 12px; }
+  .m-hi { font-size: 20px; font-weight: 700; color: #111; letter-spacing: -.3px; }
+  .m-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11px; color: #666664; }
+  .m-role { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; background: #EAEAE5; color: #444; }
+  .m-role.v61 { background: #EAF6F0; color: #135D43; }
+  .m-acts { display: flex; gap: 8px; }
+  .m-icirc {
+    width: 32px; height: 32px; border-radius: 50%; background: #fff;
+    display: flex; align-items: center; justify-content: center; position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .m-dot {
+    position: absolute; top: -3px; right: -3px; width: 15px; height: 15px; border-radius: 50%;
+    background: #C83E37; color: #fff; font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff;
+  }
+
+  /* V60 白统计卡 vs V61 深苍翠资产卡 */
+  .m-bento {
+    background: #fff; border-radius: 16px; padding: 16px 6px;
+    display: flex; box-shadow: 0 2px 12px rgba(0,0,0,.035);
+  }
+  .m-bento.v61 {
+    display: block; padding: 14px 14px 16px; border-radius: 18px;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(74,222,128,.24), transparent 52%),
+      radial-gradient(circle at 8% 92%, rgba(200,62,55,.16), transparent 48%),
+      linear-gradient(145deg, #146348 0%, #0B3E2D 100%);
+    box-shadow: 0 12px 28px rgba(11,62,45,.24);
+    color: #fff;
+  }
+  .m-btop {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.12);
+    font-size: 10.5px; color: rgba(255,255,255,.88);
+  }
+  .m-btop-l { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .m-ldot { width: 6px; height: 6px; border-radius: 50%; background: #6EE7B7; box-shadow: 0 0 6px #6EE7B7; }
+  .m-btag { background: rgba(255,255,255,.12); color: #A7F3D0; padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 600; }
+  .m-brow { display: flex; }
+  .m-scell { flex: 1; text-align: center; position: relative; }
+  .m-scell + .m-scell::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: #F0F0EC; }
+  .m-bento.v61 .m-scell + .m-scell::before { background: rgba(255,255,255,.15); }
+  .m-sval { font-size: 22px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .m-sval small { font-size: 10px; font-weight: 500; margin-left: 2px; opacity: .7; }
+  .m-slab { font-size: 10.5px; color: #8E8E93; margin-top: 4px; }
+  .m-bento.v61 .m-slab { color: rgba(255,255,255,.72); }
+
+  .m-sec { display: flex; align-items: center; justify-content: space-between; margin: 16px 2px 9px; }
+  .m-sec b { font-size: 14px; color: #111; }
+  .m-sec span { font-size: 11px; color: #8E8E93; }
+  .m-sec.v61 span { color: #135D43; font-weight: 600; }
+
+  .m-qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .m-qitem {
+    background: #fff; border-radius: 14px; padding: 11px 10px;
+    display: flex; align-items: center; gap: 9px; position: relative;
+    box-shadow: 0 2px 10px rgba(0,0,0,.03);
+    border: 1px solid rgba(17,17,17,.045);
+  }
+  .m-qico {
+    width: 34px; height: 34px; border-radius: 10px; background: #F5F5F3;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .m-qico.rose { background: #FDF1F0; color: #C83E37; }
+  .m-qico.amber { background: #FEF6EA; color: #B45309; }
+  .m-qico.emerald { background: #EAF6F0; color: #135D43; }
+  .m-qico.indigo { background: #EEF4FB; color: #255C8A; }
+  .m-qico.plum { background: #F4F1FA; color: #6D4C9E; }
+  .m-qtxt { font-size: 12.5px; font-weight: 600; color: #111; line-height: 1.25; }
+  .m-qsub { font-size: 10px; color: #9B9B97; margin-top: 2px; }
+  .m-qgo { position: absolute; right: 8px; top: 6px; font-size: 10px; color: #C7C7CC; }
+
+  .m-fab {
+    margin: 16px auto 4px; width: fit-content;
+    display: flex; align-items: center; gap: 6px;
+    padding: 9px 22px; border-radius: 999px;
+    background: #C83E37; color: #fff; font-size: 12.5px; font-weight: 600;
+    box-shadow: 0 8px 20px rgba(200,62,55,.32);
+  }
+
+  /* 底部 TabBar */
+  .m-tabbar {
+    display: flex; background: rgba(255,255,255,.95);
+    border-top: 1px solid #ECECE8; padding: 7px 0 10px;
+  }
+  .m-tab {
+    flex: 1; text-align: center; font-size: 9.5px; color: #8E8E93;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative;
+  }
+  .m-tab.on { color: #18181B; font-weight: 700; }
+  .m-tab.on.v61 { color: #135D43; }
+  .m-tab.on.v61::after {
+    content: ""; position: absolute; top: -7px; width: 16px; height: 3px;
+    border-radius: 999px; background: #C83E37;
+  }
+
+  /* 消费者首页黑卡 & 果园横滑 */
+  .m-obs {
+    border-radius: 18px; padding: 15px 15px 13px; color: #fff;
+    background: linear-gradient(155deg, #202024 0%, #141416 100%);
+    box-shadow: 0 12px 26px rgba(0,0,0,.18);
+  }
+  .m-obs.v61 {
+    background:
+      radial-gradient(circle at 92% 8%, rgba(200,62,55,.38), transparent 55%),
+      radial-gradient(circle at 10% 94%, rgba(20,99,72,.34), transparent 52%),
+      linear-gradient(155deg, #1E1E22 0%, #121214 100%);
+  }
+  .m-obs-h { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+  .m-obs-b { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .m-qr {
+    width: 72px; height: 72px; border-radius: 10px; background: #fff; padding: 6px; flex-shrink: 0;
+    display: grid; grid-template-columns: repeat(5,1fr); gap: 2px;
+  }
+  .m-qr i { display: block; background: #18181B; border-radius: 1px; }
+  .m-qr i.w { background: transparent; }
+  .m-obs-f {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.10);
+  }
+  .m-obs-btn {
+    padding: 5px 13px; border-radius: 999px; background: #C83E37; color: #fff;
+    font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .m-strip {
+    display: flex; align-items: center; background: #fff; border-radius: 14px;
+    padding: 10px 4px; margin-top: 10px; border: 1px solid rgba(17,17,17,.045);
+  }
+  .m-st-it { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; font-weight: 600; }
+  .m-st-sep { width: 1px; height: 14px; background: #EFEFEB; }
+  .m-st-ico { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+  .m-notice {
+    display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 12px;
+    padding: 9px 12px; margin-top: 9px; font-size: 11px; color: #444;
+    border: 1px solid rgba(17,17,17,.045);
+  }
+  .m-ntag { padding: 1px 7px; border-radius: 999px; background: #F5F5F3; color: #111; font-size: 9.5px; font-weight: 600; }
+  .m-ntag.v61 { background: #FDF1F0; color: #C83E37; }
+
+  .m-shops { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .m-scard {
+    background: #fff; border-radius: 14px; padding: 11px;
+    border: 1px solid rgba(17,17,17,.05); box-shadow: 0 2px 10px rgba(0,0,0,.03);
+  }
+  .m-scard.off-v61 {
+    border: none; color: #fff;
+    background:
+      radial-gradient(circle at 92% 14%, rgba(255,224,212,.22), transparent 54%),
+      linear-gradient(145deg, #C83E37 0%, #99241F 100%);
+    box-shadow: 0 10px 22px rgba(176,44,38,.24);
+  }
+  .m-trust {
+    display: flex; align-items: center; background: #fff; border-radius: 14px;
+    padding: 12px 6px; margin-top: 12px; border: 1px solid rgba(17,17,17,.045);
+  }
+  .m-tr-it { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .m-tr-ring { width: 26px; height: 26px; border-radius: 50%; background: #EAF6F0; color: #135D43; display: flex; align-items: center; justify-content: center; }
+
+  /* 登录 & 我的 */
+  .m-login-bg.v61 {
+    background:
+      radial-gradient(circle at 18% 0%, rgba(200,62,55,.11), transparent 46%),
+      radial-gradient(circle at 86% 8%, rgba(19,93,67,.10), transparent 44%),
+      #F6F6F4;
+  }
+  .m-lseal {
+    width: 52px; height: 52px; border-radius: 15px; background: #fff; margin: 14px auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  }
+  .m-lseal.v61 { box-shadow: 0 10px 24px rgba(200,62,55,.16); border: 1px solid rgba(200,62,55,.10); }
+  .m-rcards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .m-rcard {
+    background: #fff; border-radius: 13px; padding: 10px; border: 1.5px solid transparent;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .m-rcard.on-v60 { border-color: #18181B; }
+  .m-rcard.on-v61 { border-color: #C83E37; background: #FFFCFB; box-shadow: 0 6px 16px rgba(200,62,55,.10); }
+  .m-lpanel { background: #fff; border-radius: 16px; padding: 14px; margin-top: 12px; border: 1px solid rgba(17,17,17,.045); }
+  .m-lbtn {
+    margin-top: 12px; text-align: center; padding: 10px; border-radius: 999px;
+    background: #C83E37; color: #fff; font-size: 13px; font-weight: 600;
+    box-shadow: 0 8px 18px rgba(200,62,55,.26);
+  }
+
+  /* AI 助手 */
+  .m-ai-top {
+    display: flex; align-items: center; gap: 10px; background: #fff;
+    padding: 10px 14px; border-bottom: 1px solid #ECECE8;
+  }
+  .m-ai-logo {
+    width: 32px; height: 32px; border-radius: 10px; background: #18181B; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .m-ai-logo.v61 { background: linear-gradient(145deg, #C83E37, #99241F); box-shadow: 0 6px 14px rgba(200,62,55,.26); }
+  .m-bub { max-width: 78%; padding: 9px 12px; border-radius: 4px 14px 14px 14px; background: #fff; font-size: 11.5px; line-height: 1.55; border: 1px solid rgba(17,17,17,.045); }
+  .m-bub.u60 { background: #18181B; color: #fff; border-radius: 14px 4px 14px 14px; border: none; }
+  .m-bub.u61 { background: linear-gradient(145deg, #146348, #0D4632); color: #fff; border-radius: 14px 4px 14px 14px; border: none; }
+
+  /* 桌面浏览器框（PC 监管后台 & 公开 H5） */
+  .browser {
+    width: 100%; background: #F6F6F4; border-radius: 18px;
+    border: 1px solid #DFDFD9; overflow: hidden;
+    box-shadow: 0 18px 40px -20px rgba(17,17,17,.22);
+  }
+  .br-bar {
+    height: 32px; background: #EFEFEB; border-bottom: 1px solid #E2E2DC;
+    display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 11px; color: #8E8E93;
+  }
+  .br-dot { width: 9px; height: 9px; border-radius: 50%; background: #D4D4CE; }
+  .br-url {
+    margin-left: 8px; background: #fff; border-radius: 6px; padding: 2px 10px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: #525252;
+  }
+  .pc-frame { display: flex; min-height: 340px; }
+  .pc-side { width: 118px; background: #FAFAF9; border-right: 1px solid #ECECE8; padding: 10px 8px; font-size: 10.5px; color: #525252; }
+  .pc-mi { padding: 6px 8px; border-radius: 7px; margin-bottom: 3px; display: flex; align-items: center; justify-content: space-between; }
+  .pc-mi.on { background: #fff; color: #111; font-weight: 700; box-shadow: 0 2px 5px rgba(0,0,0,.05); }
+  .pc-main { flex: 1; padding: 14px; }
+  .pc-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .pc-kpi { background: #fff; border: 1px solid rgba(17,17,17,.05); border-radius: 10px; padding: 10px; display: flex; align-items: center; gap: 8px; }
+  .pc-kico { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .pc-chart { background: #fff; border: 1px solid rgba(17,17,17,.05); border-radius: 12px; padding: 12px; }
+  .pc-bars { display: flex; align-items: flex-end; gap: 12px; height: 92px; padding: 8px 6px 0; }
+  .pc-bcol { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .pc-bpair { display: flex; align-items: flex-end; gap: 4px; height: 70px; }
+  .pc-bar { width: 10px; border-radius: 3px 3px 1px 1px; }
+
+  /* 改造亮点摘要条 */
+  .delta-bar {
+    margin-top: 20px; padding: 14px 18px; border-radius: 14px;
+    background: #F7F7F5; border: 1px solid var(--line);
+    display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2);
+  }
+  .delta-bar b { color: var(--emerald); }
+
+  /* 总结栏 */
+  .foot-note {
+    margin-top: 28px; text-align: center; font-size: 12.5px; color: var(--muted);
+    padding: 20px; border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 900px) {
+    .hero { padding: 28px 22px; }
+    .hero h1 { font-size: 24px; }
+    .hero-kpis { grid-template-columns: repeat(2, 1fr); }
+    .palette-strip { grid-template-columns: repeat(2, 1fr); }
+    .compare-grid { grid-template-columns: 1fr; }
+    .case { padding: 18px 16px 22px; }
+    .pc-kpis { grid-template-columns: repeat(2, 1fr); }
+    .pc-side { display: none; }
+  }
+  @media print {
+    .nav { display: none; }
+    body { background: #fff; }
+    .case { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <div class="nav-seal">
+        <svg width="17" height="17" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="18.5" r="7.2" stroke="#fff" stroke-width="2.2"/>
+          <path d="M13.2 10.6L16 12.2l2.8-1.6-.9-3.1-1.9 1.3-1.9-1.3z" fill="#fff"/>
+        </svg>
+      </div>
+      <span>榴信溯 · V61 视觉升级全景对比</span>
+    </div>
+    <div class="nav-pills">
+      <button class="pill on" onclick="filterSec('all', this)">全部页面（6 组）</button>
+      <button class="pill" onclick="filterSec('mp', this)">微信小程序</button>
+      <button class="pill" onclick="filterSec('web', this)">PC 后台 & 公开 H5</button>
+    </div>
+    <div class="nav-right">
+      <div class="mode-switch">
+        <button class="mode-btn on" onclick="setMode('both', this)">V60 vs V61 并排</button>
+        <button class="mode-btn" onclick="setMode('v61', this)">仅看 V61 成品</button>
+      </div>
+      <button class="print-btn" onclick="window.print()">打印 / 存 PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 顶部主横幅 -->
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-badge"><i></i><span>参考 recent.design 当代画廊美学 · 告别纯黑白单调，守住一线高级克制</span></div>
+      <h1>榴信溯 V60 → V61 整体页面视觉对比</h1>
+      <p>
+        保留瑞士画廊级纯净骨架（暖白留白 + 极细 1px 描边白卡 + 清晰排版层级），将河阴石榴的两大天然高级色——<b>建筑深苍翠（#135D43）</b>与<b>河阴榴红釉（#C83E37）</b>——精准落位到核心资产卡、品牌主卡与低饱和微彩徽标上，既彻底打破纯黑白沉闷感，又绝不变成花花绿绿的廉价模板。
+      </p>
+      <div class="hero-kpis">
+        <div class="hk"><b>90% 留白画廊</b><span>#F6F6F4 画布 + 极细白卡</span></div>
+        <div class="hk"><b>建筑深苍翠</b><span>#135D43 果园生态与链上可信</span></div>
+        <div class="hk"><b>河阴榴红釉</b><span>#C83E37 石榴品牌与核心行动</span></div>
+        <div class="hk"><b>55 / 55 全绿</b><span>官方编译器 + 4 角色全链路实测</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一、色彩体系对照 -->
+  <div class="sec-head">
+    <h2>一、V61 色彩架构：为什么看起来既丰富又高级？</h2>
+    <span>克制的 1 主画布 + 2 建筑主题色 + 极淡微彩底托（零廉价彩虹渐变）</span>
+  </div>
+  <section class="palette-strip">
+    <div class="swatch-card">
+      <div class="swatch-box" style="background:#F6F6F4;border:1px solid #E5E5E0;color:#525252">#F6F6F4 / #FFFFFF</div>
+      <div class="swatch-title">画廊暖白底框</div>
+      <div class="swatch-desc">承托 90% 界面留白，田间强光与长辈阅读极清晰。</div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-box" style="background:linear-gradient(145deg,#146348,#0B3E2D);color:#A7F3D0">#135D43</div>
+      <div class="swatch-title">河阴建筑深苍翠</div>
+      <div class="swatch-desc">致敬 recent.design 翡翠卡，承载果园资产卡、选中态与地块档案。</div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-box" style="background:linear-gradient(145deg,#C83E37,#99241F);color:#FFE4E2">#C83E37</div>
+      <div class="swatch-title">河阴榴红釉面</div>
+      <div class="swatch-desc">承载官方直营主卡、扫码/拍照核心 CTA 与导航指示。</div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-box" style="background:radial-gradient(circle at 88% 12%,rgba(200,62,55,.42),transparent 54%),radial-gradient(circle at 12% 92%,rgba(20,99,72,.38),transparent 52%),#141517;color:#fff">#161618 + 双微光</div>
+      <div class="swatch-title">曜石榴光黑卡</div>
+      <div class="swatch-desc">升级后的链上凭证黑卡，比纯死黑更有呼吸感与防伪权威感。</div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-box" style="background:linear-gradient(90deg,#FDF1F0 0%,#FEF6EA 25%,#EAF6F0 50%,#EEF4FB 75%,#F4F1FA 100%);color:#444;border:1px solid #ECECE8">低饱和微彩底托</div>
+      <div class="swatch-title">工作台功能分色</div>
+      <div class="swatch-desc">仅用于图标小底托，一眼区分功能模块而不抢主视觉。</div>
+    </div>
+  </section>
+
+  <!-- 二、6 组核心页面全景对比 -->
+  <div class="sec-head">
+    <h2>二、全项目 6 组核心界面对比（V60 纯黑白 vs V61 苍翠榴红画廊）</h2>
+    <span>小程序全 22 页 + PC 监管后台 + 照片鉴伪台账 + 公开 H5 同步落地</span>
+  </div>
+
+  <!-- 1. 农户首页工作台 -->
+  <article class="case" data-cat="mp">
+    <div class="case-head">
+      <div>
+        <h3 class="case-title">1. 农户首页工作台（改动最显著：告别 96% 纯黑白）</h3>
+        <div class="case-sub">顶部数据卡升级为「深苍翠果园资产卡」，果园工作台 5 枚入口换上低饱和微彩图标底托 + ↗ 导向角标</div>
+      </div>
+      <div class="case-tags"><span class="ctag">深苍翠资产卡</span><span class="ctag rose">5 组低饱和微彩图标</span></div>
+    </div>
+    <div class="compare-grid">
+      <!-- V60 -->
+      <div class="side-col col-old">
+        <div class="side-label v60"><i></i>V60 旧版（偏黑白单调）</div>
+        <div class="phone">
+          <div class="p-status"><span>16:24</span><span>5G 92%</span></div>
+          <div class="p-nav">榴信溯<span class="p-capsule">••• ◎</span></div>
+          <div class="p-body">
+            <div class="m-hdr">
+              <div><div class="m-hi">下午好，赵建国</div><div class="m-meta"><span class="m-role">农户</span><span>· 信用 86 分</span></div></div>
+              <div class="m-acts">
+                <div class="m-icirc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M5 12h14"/></svg></div>
+                <div class="m-icirc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="m-dot">1</span></div>
+              </div>
+            </div>
+            <div class="m-bento">
+              <div class="m-scell"><div class="m-sval">3<small>块</small></div><div class="m-slab">地块</div></div>
+              <div class="m-scell"><div class="m-sval">2<small>条</small></div><div class="m-slab">待录农事</div></div>
+              <div class="m-scell"><div class="m-sval">50<small>个</small></div><div class="m-slab">溯源码</div></div>
+            </div>
+            <div class="m-sec"><b>果园工作台</b><span>记一笔 ›</span></div>
+            <div class="m-qgrid">
+              <div class="m-qitem"><div class="m-qico" style="color:#C83E37">✦</div><div><div class="m-qtxt">AI 助手</div><div class="m-qsub">一句话记账</div></div></div>
+              <div class="m-qitem"><div class="m-qico" style="color:#333">📷</div><div><div class="m-qtxt">新增农事</div><div class="m-qsub">水印拍照存证</div></div></div>
+              <div class="m-qitem"><div class="m-qico" style="color:#1D7A52">🌿</div><div><div class="m-qtxt">地块管理</div><div class="m-qsub">果园定位建档</div></div></div>
+              <div class="m-qitem"><div class="m-qico" style="color:#333">▣</div><div><div class="m-qtxt">批次管理</div><div class="m-qsub">审核与上链</div></div></div>
+              <div class="m-qitem"><div class="m-qico" style="color:#333">✂</div><div><div class="m-qtxt">采收溯源</div><div class="m-qsub">批量生码贴盒</div></div></div>
+            </div>
+            <div class="m-fab">拍照录入农事</div>
+          </div>
+          <div class="m-tabbar">
+            <div class="m-tab on"><span>●</span><span>首页</span></div>
+            <div class="m-tab"><span>○</span><span>地块</span></div>
+            <div class="m-tab"><span>○</span><span>批次</span></div>
+            <div class="m-tab"><span>○</span><span>消息</span></div>
+            <div class="m-tab"><span>○</span><span>我的</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V61 -->
+      <div class="side-col">
+        <div class="side-label v61"><i></i>V61 升级版（苍翠资产卡 + 微彩工作台）</div>
+        <div class="phone v61-canvas">
+          <div class="p-status"><span>16:24</span><span>5G 92%</span></div>
+          <div class="p-nav">榴信溯<span class="p-capsule">••• ◎</span></div>
+          <div class="p-body">
+            <div class="m-hdr">
+              <div><div class="m-hi">下午好，赵建国</div><div class="m-meta"><span class="m-role v61">农户</span><span>· 信用 86 分</span></div></div>
+              <div class="m-acts">
+                <div class="m-icirc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#135D43" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M5 12h14"/></svg></div>
+                <div class="m-icirc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="m-dot">1</span></div>
+              </div>
+            </div>
+            <div class="m-bento v61">
+              <div class="m-btop">
+                <div class="m-btop-l"><span class="m-ldot"></span><span>河阴合作社 · 链上果园总览</span></div>
+                <span class="m-btag">存证运行中</span>
+              </div>
+              <div class="m-brow">
+                <div class="m-scell"><div class="m-sval">3<small>块</small></div><div class="m-slab">地块</div></div>
+                <div class="m-scell"><div class="m-sval">2<small>条</small></div><div class="m-slab">待录农事</div></div>
+                <div class="m-scell"><div class="m-sval">50<small>个</small></div><div class="m-slab">溯源码</div></div>
+              </div>
+            </div>
+            <div class="m-sec v61"><b>果园工作台</b><span>记一笔 ›</span></div>
+            <div class="m-qgrid">
+              <div class="m-qitem"><div class="m-qico rose"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></div><div><div class="m-qtxt">AI 助手</div><div class="m-qsub">一句话记账</div></div><span class="m-qgo">↗</span></div>
+              <div class="m-qitem"><div class="m-qico amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C83E37" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><div><div class="m-qtxt">新增农事</div><div class="m-qsub">水印拍照存证</div></div><span class="m-qgo">↗</span></div>
+              <div class="m-qitem"><div class="m-qico emerald"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><div><div class="m-qtxt">地块管理</div><div class="m-qsub">果园定位建档</div></div><span class="m-qgo">↗</span></div>
+              <div class="m-qitem"><div class="m-qico indigo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="m-qtxt">批次管理</div><div class="m-qsub">审核与上链</div></div><span class="m-qgo">↗</span></div>
+              <div class="m-qitem"><div class="m-qico plum"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C83E37" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg></div><div><div class="m-qtxt">采收溯源</div><div class="m-qsub">批量生码贴盒</div></div><span class="m-qgo">↗</span></div>
+            </div>
+            <div class="m-fab">拍照录入农事</div>
+          </div>
+          <div class="m-tabbar">
+            <div class="m-tab on v61"><span>●</span><span>首页</span></div>
+            <div class="m-tab"><span>○</span><span>地块</span></div>
+            <div class="m-tab"><span>○</span><span>批次</span></div>
+            <div class="m-tab"><span>○</span><span>消息</span></div>
+            <div class="m-tab"><span>○</span><span>我的</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="delta-bar">
+      <span><b>视觉破局：</b>深苍翠资产卡立刻确立生态果园基调，一眼脱离“全黑白表单感”</span>
+      <span><b>克制分色：</b>工作台图标仅在 34px 微底托做低饱和分色，文字与卡片依旧极净高级</span>
+    </div>
+  </article>
+
+  <!-- 2. 消费者首页与产地直采果园 -->
+  <article class="case" data-cat="mp">
+    <div class="case-head">
+      <div>
+        <h3 class="case-title">2. 消费者首页与「产地直采果园」（曜石榴光 × 榴红釉面官方卡）</h3>
+        <div class="case-sub">黑卡叠加榴红+苍翠双微光；官方果园卡升级河阴榴红主卡，与旁侧纯白果园卡形成画廊焦点对比；底部信任条全绿升级</div>
+      </div>
+      <div class="case-tags"><span class="ctag rose">河阴榴红官方卡</span><span class="ctag">曜石双微光黑卡</span></div>
+    </div>
+    <div class="compare-grid">
+      <!-- V60 -->
+      <div class="side-col col-old">
+        <div class="side-label v60"><i></i>V60 旧版（全白果园卡 + 灰色图标）</div>
+        <div class="phone">
+          <div class="p-status"><span>16:25</span><span>5G 92%</span></div>
+          <div class="p-nav">榴信溯<span class="p-capsule">••• ◎</span></div>
+          <div class="p-body">
+            <div class="m-obs">
+              <div class="m-obs-h"><span style="color:#4ADE80">● <b style="color:#fff">链上正品 · 溯源凭证</b></span><span style="opacity:.5">5 次查验</span></div>
+              <div class="m-obs-b">
+                <div class="m-qr"><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i></div>
+                <div>
+                  <div style="font-size:14px;font-weight:700">突尼斯软籽石榴</div>
+                  <div style="font-size:11.5px;font-family:monospace;opacity:.85;margin-top:2px">LXSA10001-001</div>
+                  <div style="font-size:10px;opacity:.55;margin-top:4px">荥阳市高村乡刘沟村 · 赵建国</div>
+                  <div style="display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.1);font-size:9.5px">3 张田间实拍已鉴伪</div>
+                </div>
+              </div>
+              <div class="m-obs-f"><span class="m-obs-btn">扫码验真</span><span style="font-size:11px;opacity:.75">查看完整档案 ›</span></div>
+            </div>
+            <div class="m-strip">
+              <div class="m-st-it"><span>扫一扫验真</span></div><div class="m-st-sep"></div>
+              <div class="m-st-it"><span>买前看地块</span></div><div class="m-st-sep"></div>
+              <div class="m-st-it"><span>问 AI 助手</span></div>
+            </div>
+            <div class="m-notice"><span class="m-ntag">公告</span><span>关于规范农资使用记录的通知</span></div>
+            <div class="m-sec"><b>产地直采果园</b><span>全部 6 家 ›</span></div>
+            <div class="m-shops">
+              <div class="m-scard">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="background:#C83E37;color:#fff;font-size:9.5px;padding:2px 7px;border-radius:999px;font-weight:600">官方直营</span><span style="background:#F5F5F3;color:#8E8E93;font-size:9.5px;padding:2px 6px;border-radius:999px">全社联保</span></div>
+                <div style="font-size:12.5px;font-weight:700;margin-top:8px">刘沟石榴合作社</div>
+                <div style="font-size:10px;color:#8E8E93;margin-top:2px">核心产区统一供货</div>
+                <div style="font-size:10.5px;font-weight:600;margin-top:8px">进入果园 ›</div>
+              </div>
+              <div class="m-scard">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="width:22px;height:22px;border-radius:50%;background:#F5F5F3;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">种</span><span style="background:#F5F5F3;color:#8E8E93;font-size:9.5px;padding:2px 6px;border-radius:999px">已开店</span></div>
+                <div style="font-size:12.5px;font-weight:700;margin-top:8px">种植户·0001</div>
+                <div style="font-size:10px;color:#8E8E93;margin-top:2px">3 块公开地块</div>
+                <div style="font-size:10.5px;font-weight:600;margin-top:8px">查看地块 ›</div>
+              </div>
+            </div>
+            <div class="m-trust">
+              <div class="m-tr-it"><span style="font-size:11px;font-weight:600">链上存证</span></div>
+              <div class="m-tr-it"><span style="font-size:11px;font-weight:600">批批抽检</span></div>
+              <div class="m-tr-it"><span style="font-size:11px;font-weight:600">产地直发</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V61 -->
+      <div class="side-col">
+        <div class="side-label v61"><i></i>V61 升级版（榴光黑卡 + 榴红官方卡 + 苍翠背书）</div>
+        <div class="phone v61-canvas">
+          <div class="p-status"><span>16:25</span><span>5G 92%</span></div>
+          <div class="p-nav">榴信溯<span class="p-capsule">••• ◎</span></div>
+          <div class="p-body">
+            <div class="m-obs v61">
+              <div class="m-obs-h"><span style="color:#6EE7B7">● <b style="color:#fff">链上正品 · 溯源凭证</b></span><span style="opacity:.55">5 次查验</span></div>
+              <div class="m-obs-b">
+                <div class="m-qr"><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i></div>
+                <div>
+                  <div style="font-size:14px;font-weight:700">突尼斯软籽石榴</div>
+                  <div style="font-size:11.5px;font-family:monospace;opacity:.9;margin-top:2px">LXSA10001-001</div>
+                  <div style="font-size:10px;opacity:.62;margin-top:4px">荥阳市高村乡刘沟村 · 赵建国</div>
+                  <div style="display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:rgba(110,231,183,.16);color:#A7F3D0;font-size:9.5px;font-weight:600">3 张田间实拍已鉴伪</div>
+                </div>
+              </div>
+              <div class="m-obs-f"><span class="m-obs-btn">扫码验真</span><span style="font-size:11px;opacity:.82">查看完整档案 ›</span></div>
+            </div>
+            <div class="m-strip">
+              <div class="m-st-it"><span class="m-st-ico" style="background:#FDF1F0;color:#C83E37">⊞</span><span>扫一扫</span></div><div class="m-st-sep"></div>
+              <div class="m-st-it"><span class="m-st-ico" style="background:#EAF6F0;color:#135D43">✦</span><span>看地块</span></div><div class="m-st-sep"></div>
+              <div class="m-st-it"><span class="m-st-ico" style="background:#FEF6EA;color:#C83E37">✧</span><span>AI助手</span></div>
+            </div>
+            <div class="m-notice"><span class="m-ntag v61">公告</span><span>关于规范农资使用记录的通知</span></div>
+            <div class="m-sec v61"><b>产地直采果园</b><span>全部 6 家 ›</span></div>
+            <div class="m-shops">
+              <div class="m-scard off-v61">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="background:rgba(255,255,255,.18);color:#fff;font-size:9.5px;padding:2px 7px;border-radius:999px;font-weight:600">官方直营</span><span style="background:rgba(255,255,255,.14);color:#fff;font-size:9.5px;padding:2px 6px;border-radius:999px">全社联保</span></div>
+                <div style="font-size:12.5px;font-weight:700;margin-top:8px">刘沟石榴合作社</div>
+                <div style="font-size:10px;opacity:.82;margin-top:2px">核心产区统一供货</div>
+                <div style="font-size:10.5px;font-weight:600;margin-top:8px">进入果园 ›</div>
+              </div>
+              <div class="m-scard">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="width:24px;height:24px;border-radius:50%;background:#EAF6F0;color:#135D43;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">赵</span><span style="background:#EAF6F0;color:#135D43;font-size:9.5px;padding:2px 6px;border-radius:999px;font-weight:600">直播中</span></div>
+                <div style="font-size:12.5px;font-weight:700;margin-top:8px">种植户·0001</div>
+                <div style="font-size:10px;color:#8E8E93;margin-top:2px">3 块公开地块</div>
+                <div style="font-size:10.5px;font-weight:600;color:#135D43;margin-top:8px">查看地块 ›</div>
+              </div>
+            </div>
+            <div class="m-trust">
+              <div class="m-tr-it"><span class="m-tr-ring">✓</span><span style="font-size:11px;font-weight:600">链上存证</span></div>
+              <div class="m-tr-it"><span class="m-tr-ring">✓</span><span style="font-size:11px;font-weight:600">批批抽检</span></div>
+              <div class="m-tr-it"><span class="m-tr-ring">✓</span><span style="font-size:11px;font-weight:600">产地直发</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="delta-bar">
+      <span><b>品牌辨识度：</b>榴红釉面官方直营卡一上屏，“河阴石榴”品类记忆点直接拉满</span>
+      <span><b>修复细节：</b>彻底清除远端库泄漏的黄色 Emoji 头像，统一为苍翠单字圆徽</span>
+    </div>
+  </article>
+
+  <!-- 3. 登录页 & 个人中心 -->
+  <article class="case" data-cat="mp">
+    <div class="case-head">
+      <div>
+        <h3 class="case-title">3. 登录页与个人中心（呼吸感双微光 + 苍翠/榴红身份资产卡）</h3>
+        <div class="case-sub">登录页告别纯灰墙面，加入极轻透的双呼吸光氛与榴红身份选中框；个人中心数据条升级为高定深苍翠资产卡</div>
+      </div>
+      <div class="case-tags"><span class="ctag rose">呼吸柔光登录页</span><span class="ctag">角色区分资产卡</span></div>
+    </div>
+    <div class="compare-grid">
+      <div class="side-col col-old">
+        <div class="side-label v60"><i></i>V60 旧版（素灰登录 + 纯白资料头）</div>
+        <div class="phone">
+          <div class="p-status"><span>16:26</span><span>5G 92%</span></div>
+          <div class="p-body" style="min-height:460px">
+            <div class="m-lseal"><span style="color:#C83E37;font-size:22px;font-weight:700">榴</span></div>
+            <div style="text-align:center;font-size:22px;font-weight:700;letter-spacing:3px">榴信溯</div>
+            <div style="text-align:center;font-size:11px;color:#666;margin-top:3px">河阴软籽石榴 · 一盒一码可信溯源</div>
+            <div class="m-rcards">
+              <div class="m-rcard on-v60"><div class="m-qico" style="width:28px;height:28px">农</div><div><div style="font-size:12px;font-weight:700">农户端</div><div style="font-size:10px;color:#8E8E93">赵建国</div></div></div>
+              <div class="m-rcard"><div class="m-qico" style="width:28px;height:28px">消</div><div><div style="font-size:12px;font-weight:700">消费者</div><div style="font-size:10px;color:#8E8E93">张顾客</div></div></div>
+            </div>
+            <div class="m-lpanel">
+              <div style="display:flex;background:#F3F3EF;border-radius:9px;padding:3px;font-size:11px;text-align:center">
+                <div style="flex:1;background:#fff;border-radius:7px;padding:5px;font-weight:700">密码登录</div>
+                <div style="flex:1;padding:5px;color:#666">验证码</div>
+                <div style="flex:1;padding:5px;color:#666">微信授权</div>
+              </div>
+              <div style="padding:12px 0;border-bottom:1px solid #F0F0EC;font-size:12px;color:#666">手机号 &nbsp; <b style="color:#111">13800000001</b></div>
+              <div style="padding:12px 0;border-bottom:1px solid #F0F0EC;font-size:12px;color:#666">密 码 &nbsp;&nbsp; <b style="color:#111">••••••</b></div>
+              <div class="m-lbtn">登 录</div>
+            </div>
+            <div style="margin-top:14px;background:#fff;border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px">
+              <div style="width:38px;height:38px;border-radius:50%;background:#18181B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">赵</div>
+              <div style="flex:1"><div style="font-size:13px;font-weight:700">赵建国 <span class="m-role">农户</span></div><div style="font-size:10px;color:#8E8E93">86分 · 3块地 · 38亩（纯白条）</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="side-label v61"><i></i>V61 升级版（双柔光底氛 + 榴红选中 + 苍翠个人卡）</div>
+        <div class="phone m-login-bg v61">
+          <div class="p-status"><span>16:26</span><span>5G 92%</span></div>
+          <div class="p-body" style="min-height:460px">
+            <div class="m-lseal v61"><span style="color:#C83E37;font-size:22px;font-weight:700">榴</span></div>
+            <div style="text-align:center;font-size:22px;font-weight:700;letter-spacing:3px">榴信溯</div>
+            <div style="text-align:center;font-size:11px;color:#666;margin-top:3px">河阴软籽石榴 · 一盒一码可信溯源</div>
+            <div class="m-rcards">
+              <div class="m-rcard on-v61"><div class="m-qico rose" style="width:28px;height:28px;font-size:11px;font-weight:700">农</div><div><div style="font-size:12px;font-weight:700">农户端</div><div style="font-size:10px;color:#8E8E93">赵建国</div></div></div>
+              <div class="m-rcard"><div class="m-qico emerald" style="width:28px;height:28px;font-size:11px;font-weight:700">消</div><div><div style="font-size:12px;font-weight:700">消费者</div><div style="font-size:10px;color:#8E8E93">张顾客</div></div></div>
+            </div>
+            <div class="m-lpanel">
+              <div style="display:flex;background:#F3F3EF;border-radius:9px;padding:3px;font-size:11px;text-align:center">
+                <div style="flex:1;background:#fff;border-radius:7px;padding:5px;font-weight:700">密码登录</div>
+                <div style="flex:1;padding:5px;color:#666">验证码</div>
+                <div style="flex:1;padding:5px;color:#666">微信授权</div>
+              </div>
+              <div style="padding:12px 0;border-bottom:1px solid #F0F0EC;font-size:12px;color:#666">手机号 &nbsp; <b style="color:#111">13800000001</b></div>
+              <div style="padding:12px 0;border-bottom:1px solid #F0F0EC;font-size:12px;color:#666">密 码 &nbsp;&nbsp; <b style="color:#111">••••••</b></div>
+              <div class="m-lbtn">登 录</div>
+            </div>
+            <div style="margin-top:14px;border-radius:16px;padding:12px 14px;background:radial-gradient(circle at 90% 10%,rgba(74,222,128,.22),transparent 54%),linear-gradient(145deg,#146348,#0B3E2D);color:#fff;display:flex;align-items:center;gap:10px;box-shadow:0 10px 24px rgba(11,62,45,.2)">
+              <div style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">赵</div>
+              <div style="flex:1"><div style="font-size:13px;font-weight:700">赵建国 <span style="background:rgba(255,255,255,.16);color:#A7F3D0;font-size:9.5px;padding:1px 7px;border-radius:999px">农户</span></div><div style="font-size:10.5px;color:rgba(255,255,255,.78);margin-top:2px">信用 86 分 · 3 块地块 · 38 亩</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. AI 助手 & 农事/批次子页 -->
+  <article class="case" data-cat="mp">
+    <div class="case-head">
+      <div>
+        <h3 class="case-title">4. AI 智能助手、农事录入与全站交互态（榴红星章 × 苍翠气泡与药丸）</h3>
+        <div class="case-sub">AI 图标改榴红渐层星徽，用户气泡/发送键/农事类型药丸/筛选胶囊/时间轴圆点全面改用深苍翠，清爽明快</div>
+      </div>
+      <div class="case-tags"><span class="ctag rose">榴红 AI 星徽</span><span class="ctag">苍翠对话气泡 & 药丸</span></div>
+    </div>
+    <div class="compare-grid">
+      <div class="side-col col-old">
+        <div class="side-label v60"><i></i>V60 旧版（全黑气泡 + 全黑药丸）</div>
+        <div class="phone">
+          <div class="p-status"><span>16:28</span><span>5G 92%</span></div>
+          <div class="m-ai-top">
+            <div class="m-ai-logo">✦</div>
+            <div><div style="font-size:13px;font-weight:700">榴信溯 AI 助手</div><div style="font-size:10px;color:#8E8E93">知识库已连接 · 随时答疑</div></div>
+          </div>
+          <div class="p-body" style="min-height:360px">
+            <div style="display:flex;gap:8px;margin:10px 0"><div style="width:24px;height:24px;border-radius:50%;background:#fff;color:#C83E37;display:flex;align-items:center;justify-content:center;font-size:12px">✦</div><div class="m-bub">你好，我是榴信溯 AI 助手，可以问我石榴怎么挑、怎么验真、病虫害间隔期。</div></div>
+            <div style="display:flex;justify-content:flex-end;margin:12px 0"><div class="m-bub u60">突尼斯软籽石榴怎么挑？</div></div>
+            <div style="display:flex;gap:8px;margin:10px 0"><div style="width:24px;height:24px;border-radius:50%;background:#fff;color:#C83E37;display:flex;align-items:center;justify-content:center;font-size:12px">✦</div><div class="m-bub">① 同体积掂重量越沉越水嫩；② 果皮紧实有光泽；③ 果梗青绿更鲜。<div style="display:flex;gap:6px;margin-top:8px"><span style="background:#F5F5F3;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:600">看地块档案 ›</span><span style="background:#F5F5F3;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:600">扫码验真 ›</span></div></div></div>
+            <div style="margin-top:16px;padding:10px;background:#fff;border-radius:12px">
+              <div style="font-size:11px;color:#8E8E93;margin-bottom:8px">农事类型 & 批次筛选态</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span style="background:#18181B;color:#fff;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:600">套袋</span>
+                <span style="background:#F5F5F3;color:#555;padding:4px 12px;border-radius:999px;font-size:11px">施肥</span>
+                <span style="background:#F5F5F3;color:#555;padding:4px 12px;border-radius:999px;font-size:11px">灌溉</span>
+                <span style="background:#F5F5F3;color:#555;padding:4px 12px;border-radius:999px;font-size:11px">采收</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="side-label v61"><i></i>V61 升级版（榴红星徽 + 苍翠气泡与交互态）</div>
+        <div class="phone v61-canvas">
+          <div class="p-status"><span>16:28</span><span>5G 92%</span></div>
+          <div class="m-ai-top">
+            <div class="m-ai-logo v61">✦</div>
+            <div><div style="font-size:13px;font-weight:700">榴信溯 AI 助手</div><div style="font-size:10px;color:#135D43;font-weight:600">● 知识库在线 · 农技与验真</div></div>
+          </div>
+          <div class="p-body" style="min-height:360px">
+            <div style="display:flex;gap:8px;margin:10px 0"><div style="width:24px;height:24px;border-radius:50%;background:#FDF1F0;color:#C83E37;display:flex;align-items:center;justify-content:center;font-size:12px">✦</div><div class="m-bub">你好，我是榴信溯 AI 助手，可以问我石榴怎么挑、怎么验真、病虫害间隔期。</div></div>
+            <div style="display:flex;justify-content:flex-end;margin:12px 0"><div class="m-bub u61">突尼斯软籽石榴怎么挑？</div></div>
+            <div style="display:flex;gap:8px;margin:10px 0"><div style="width:24px;height:24px;border-radius:50%;background:#FDF1F0;color:#C83E37;display:flex;align-items:center;justify-content:center;font-size:12px">✦</div><div class="m-bub">① 同体积掂重量越沉越水嫩；② 果皮紧实有光泽；③ 果梗青绿更鲜。<div style="display:flex;gap:6px;margin-top:8px"><span style="background:#EAF6F0;color:#135D43;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:600">看地块档案 ›</span><span style="background:#EAF6F0;color:#135D43;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:600">扫码验真 ›</span></div></div></div>
+            <div style="margin-top:16px;padding:10px;background:#fff;border-radius:12px;border:1px solid rgba(17,17,17,.045)">
+              <div style="font-size:11px;color:#8E8E93;margin-bottom:8px">农事类型 & 批次筛选态</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span style="background:#135D43;color:#fff;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:600">套袋</span>
+                <span style="background:#F5F5F3;color:#555;padding:4px 12px;border-radius:999px;font-size:11px">施肥</span>
+                <span style="background:#F5F5F3;color:#555;padding:4px 12px;border-radius:999px;font-size:11px">灌溉</span>
+                <span style="background:#F5F5F3;color:#555;padding:4px 12px;border-radius:999px;font-size:11px">采收</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5. PC 监管工作台与数据看板 -->
+  <article class="case" data-cat="web">
+    <div class="case-head">
+      <div>
+        <h3 class="case-title">5. PC 监管工作台 & AI 照片鉴伪台账（四色语义 KPI + 榴红/苍翠双柱趋势图）</h3>
+        <div class="case-sub">保留 Linear/Stripe 级画廊白底框架，把灰黑柱状图与单调 KPI 卡片升级为「青蓝 / 暖琥珀 / 苍翠 / 榴红」克制语义色体系</div>
+      </div>
+      <div class="case-tags"><span class="ctag">苍翠 × 榴红双柱图</span><span class="ctag rose">四色低饱和 KPI</span></div>
+    </div>
+    <div class="compare-grid desktop">
+      <!-- V60 PC -->
+      <div class="side-col col-old">
+        <div class="side-label v60"><i></i>V60 旧版（偏黑灰看板）</div>
+        <div class="browser">
+          <div class="br-bar"><span class="br-dot"></span><span class="br-dot"></span><span class="br-dot"></span><span class="br-url">127.0.0.1:3000/admin</span></div>
+          <div class="pc-frame">
+            <div class="pc-side">
+              <div style="font-weight:700;color:#111;margin-bottom:10px;padding:4px 6px">榴信溯 · 监管</div>
+              <div class="pc-mi on"><span>数据看板</span></div>
+              <div class="pc-mi"><span>审核工作台</span><span style="color:#C83E37">2</span></div>
+              <div class="pc-mi"><span>码打印</span></div>
+              <div class="pc-mi"><span>照片鉴伪</span></div>
+            </div>
+            <div class="pc-main">
+              <div class="pc-kpis">
+                <div class="pc-kpi"><div class="pc-kico" style="background:#F5F5F3;color:#18181B">◷</div><div><div style="font-size:17px;font-weight:700">2</div><div style="font-size:10px;color:#8E8E93">待审核批次</div></div></div>
+                <div class="pc-kpi"><div class="pc-kico" style="background:#FFF7ED;color:#B45309">⚗</div><div><div style="font-size:17px;font-weight:700">1</div><div style="font-size:10px;color:#8E8E93">线下抽查</div></div></div>
+                <div class="pc-kpi"><div class="pc-kico" style="background:#ECF7F1;color:#1D7A52">⛓</div><div><div style="font-size:17px;font-weight:700">5</div><div style="font-size:10px;color:#8E8E93">已上链</div></div></div>
+                <div class="pc-kpi"><div class="pc-kico" style="background:#FEF2F2;color:#D92D20">!</div><div><div style="font-size:17px;font-weight:700">1</div><div style="font-size:10px;color:#8E8E93">高风险预警</div></div></div>
+              </div>
+              <div class="pc-chart">
+                <div style="font-size:12px;font-weight:700;margin-bottom:6px">农事申报与上链趋势</div>
+                <div class="pc-bars">
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:28%;background:#18181B"></div><div class="pc-bar" style="height:20%;background:#1D7A52"></div></div><span style="font-size:9.5px;color:#8E8E93">5月</span></div>
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:44%;background:#18181B"></div><div class="pc-bar" style="height:34%;background:#1D7A52"></div></div><span style="font-size:9.5px;color:#8E8E93">6月</span></div>
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:64%;background:#18181B"></div><div class="pc-bar" style="height:50%;background:#1D7A52"></div></div><span style="font-size:9.5px;color:#8E8E93">7月</span></div>
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:82%;background:#18181B"></div><div class="pc-bar" style="height:68%;background:#1D7A52"></div></div><span style="font-size:9.5px;color:#8E8E93">8月</span></div>
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:96%;background:#18181B"></div><div class="pc-bar" style="height:84%;background:#1D7A52"></div></div><span style="font-size:9.5px;color:#8E8E93">9月</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V61 PC -->
+      <div class="side-col">
+        <div class="side-label v61"><i></i>V61 升级版（四色语义 KPI + 榴红/苍翠趋势图 + 苍翠鉴伪页）</div>
+        <div class="browser">
+          <div class="br-bar"><span class="br-dot" style="background:#EF4444"></span><span class="br-dot" style="background:#F59E0B"></span><span class="br-dot" style="background:#10B981"></span><span class="br-url">127.0.0.1:3000/admin</span></div>
+          <div class="pc-frame">
+            <div class="pc-side">
+              <div style="font-weight:700;color:#111;margin-bottom:10px;padding:4px 6px;display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:4px;background:#C83E37;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px">榴</span>榴信溯</div>
+              <div class="pc-mi on" style="color:#135D43"><span>● 数据看板</span></div>
+              <div class="pc-mi"><span>审核工作台</span><span style="background:#FDF1F0;color:#C83E37;padding:0 6px;border-radius:999px;font-weight:700">2</span></div>
+              <div class="pc-mi"><span>码打印</span></div>
+              <div class="pc-mi"><span>照片鉴伪</span></div>
+            </div>
+            <div class="pc-main">
+              <div class="pc-kpis">
+                <div class="pc-kpi"><div class="pc-kico" style="background:#EEF4FB;color:#255C8A">◷</div><div><div style="font-size:17px;font-weight:700">2</div><div style="font-size:10px;color:#8E8E93">待审核批次</div></div></div>
+                <div class="pc-kpi"><div class="pc-kico" style="background:#FEF6EA;color:#B45309">⚗</div><div><div style="font-size:17px;font-weight:700">1</div><div style="font-size:10px;color:#8E8E93">线下抽查</div></div></div>
+                <div class="pc-kpi"><div class="pc-kico" style="background:#EAF6F0;color:#135D43">⛓</div><div><div style="font-size:17px;font-weight:700">5</div><div style="font-size:10px;color:#8E8E93">已上链</div></div></div>
+                <div class="pc-kpi"><div class="pc-kico" style="background:#FDF1F0;color:#C83E37">!</div><div><div style="font-size:17px;font-weight:700">1</div><div style="font-size:10px;color:#8E8E93">高风险预警</div></div></div>
+              </div>
+              <div class="pc-chart">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:12px;font-weight:700">农事申报与上链趋势</span><span style="font-size:10px;color:#525252"><b style="color:#C83E37">■</b> 申报 &nbsp; <b style="color:#135D43">■</b> 上链</span></div>
+                <div class="pc-bars">
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:28%;background:#C83E37"></div><div class="pc-bar" style="height:20%;background:#135D43"></div></div><span style="font-size:9.5px;color:#8E8E93">5月</span></div>
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:44%;background:#C83E37"></div><div class="pc-bar" style="height:34%;background:#135D43"></div></div><span style="font-size:9.5px;color:#8E8E93">6月</span></div>
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:64%;background:#C83E37"></div><div class="pc-bar" style="height:50%;background:#135D43"></div></div><span style="font-size:9.5px;color:#8E8E93">7月</span></div>
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:82%;background:#C83E37"></div><div class="pc-bar" style="height:68%;background:#135D43"></div></div><span style="font-size:9.5px;color:#8E8E93">8月</span></div>
+                  <div class="pc-bcol"><div class="pc-bpair"><div class="pc-bar" style="height:96%;background:#C83E37"></div><div class="pc-bar" style="height:84%;background:#135D43"></div></div><span style="font-size:9.5px;color:#8E8E93">9月</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6. 公开 H5 溯源页 & 地块购前档案 -->
+  <article class="case" data-cat="web">
+    <div class="case-head">
+      <div>
+        <h3 class="case-title">6. 微信扫码公开 H5（单品防伪页 × 地块购前档案页）</h3>
+        <div class="case-sub">单品溯源页用「曜石双微光头卡」凸显防伪权威，地块购前档案页用「深苍翠头卡」凸显原产地果园生态，双场景视觉一眼区分</div>
+      </div>
+      <div class="case-tags"><span class="ctag">地块 H5 深苍翠头卡</span><span class="ctag rose">单品 H5 曜石榴光</span></div>
+    </div>
+    <div class="compare-grid">
+      <div class="side-col col-old">
+        <div class="side-label v60"><i></i>V60 旧版（单品页与地块页同为纯黑头）</div>
+        <div class="phone">
+          <div class="p-status"><span>16:30</span><span>微信浏览器</span></div>
+          <div style="background:linear-gradient(155deg,#202024,#141416);color:#fff;padding:18px 16px 32px">
+            <div style="font-size:11px;opacity:.8">榴信溯 · 地块购前公开档案</div>
+            <div style="display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:10px">● 合作社准入备案地块</div>
+            <div style="font-size:19px;font-weight:700;margin-top:8px">东坡老树园</div>
+            <div style="font-size:11px;opacity:.6">LAND-0001 · 荥阳市高村乡刘沟村</div>
+          </div>
+          <div class="p-body" style="min-height:220px;margin-top:-18px">
+            <div style="background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 18px rgba(0,0,0,.05)">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div style="background:#F7F7F5;border-radius:9px;padding:8px"><div style="font-size:10px;color:#8E8E93">主栽品种</div><div style="font-size:12px;font-weight:700">突尼斯软籽石榴</div></div>
+                <div style="background:#F7F7F5;border-radius:9px;padding:8px"><div style="font-size:10px;color:#8E8E93">种植面积</div><div style="font-size:12px;font-weight:700">12.5 亩</div></div>
+              </div>
+              <div style="margin-top:10px;padding:8px 10px;border-radius:9px;background:#F2F9F4;color:#24513C;font-size:10.5px">全周期农事记录链上存证，买前即可查验。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="side-label v61"><i></i>V61 升级版（地块页深苍翠头卡，与单品黑卡差异化）</div>
+        <div class="phone v61-canvas">
+          <div class="p-status"><span>16:30</span><span>微信浏览器</span></div>
+          <div style="background:radial-gradient(circle at 90% 10%,rgba(74,222,128,.24),transparent 52%),radial-gradient(circle at 8% 92%,rgba(200,62,55,.16),transparent 48%),linear-gradient(145deg,#146348 0%,#0B3E2D 100%);color:#fff;padding:18px 16px 32px">
+            <div style="font-size:11px;opacity:.9;display:flex;align-items:center;gap:6px"><span style="width:18px;height:18px;border-radius:5px;background:#C83E37;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700">榴</span>榴信溯 · 地块购前公开档案</div>
+            <div style="display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#A7F3D0;font-size:10px;font-weight:600">● 合作社准入备案地块</div>
+            <div style="font-size:19px;font-weight:700;margin-top:8px">东坡老树园</div>
+            <div style="font-size:11px;opacity:.75">LAND-0001 · 荥阳市高村乡刘沟村</div>
+          </div>
+          <div class="p-body" style="min-height:220px;margin-top:-18px">
+            <div style="background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 18px rgba(0,0,0,.05);border:1px solid rgba(17,17,17,.045)">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div style="background:#EAF6F0;border-radius:9px;padding:8px"><div style="font-size:10px;color:#135D43">主栽品种</div><div style="font-size:12px;font-weight:700;color:#111">突尼斯软籽石榴</div></div>
+                <div style="background:#FDF1F0;border-radius:9px;padding:8px"><div style="font-size:10px;color:#C83E37">种植面积</div><div style="font-size:12px;font-weight:700;color:#111">12.5 亩</div></div>
+              </div>
+              <div style="margin-top:10px;padding:8px 10px;border-radius:9px;background:#EAF6F0;color:#135D43;font-size:10.5px;font-weight:500">全周期农事记录链上存证，买前即可查验。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="foot-note">
+    榴信溯 V61 · 当代画廊 × 苍翠与榴红设计系统 · 全项目 22 个小程序页面 + PC 监管后台 + AI 照片鉴伪页 + 公开 H5 已同步落地并通过 55/55 项全量回归验证
+  </div>
+</main>
+
+<script>
+function setMode(m, btn) {
+  document.body.classList.toggle('only-v61', m === 'v61');
+  document.querySelectorAll('.mode-btn').forEach(function (b) { b.classList.remove('on'); });
+  btn.classList.add('on');
+}
+function filterSec(cat, btn) {
+  document.querySelectorAll('.pill').forEach(function (b) { b.classList.remove('on'); });
+  btn.classList.add('on');
+  document.querySelectorAll('.case').forEach(function (el) {
+    el.style.display = (cat === 'all' || el.dataset.cat === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
